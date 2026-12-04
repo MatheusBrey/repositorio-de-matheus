@@ -1,122 +1,123 @@
-
-# Devolutiva formativa — Atividade 02 da SA
+# Devolutiva formativa — B4 da SA
 
 **Estudante:** Matheus Henrique Brey  
 **Turma:** Rio Negrinho — Manhã  
 **Unidade Curricular:** Programação de Aplicativos  
 **Projeto:** EuComida — Delivery  
-**Atividade:** Interface funcional  
-**Arquivos analisados:** `interface/index.html` e `codigo/app.py`
+**Atividade:** Implementação de banco de dados e operações CRUD  
+**Referência da revisão:** 02/12/2026  
+**Arquivos analisados:** `banco_de_dados/crud.sql`, `banco_de_dados/estrutura.sql` e `codigo/app.py`
 
 ## O que você já conseguiu desenvolver
 
-Matheus, você criou uma interface web com diferentes funcionalidades relacionadas a um sistema de delivery.
+Matheus, o arquivo `crud.sql` representa um avanço no planejamento do EuComida.
 
-O projeto apresenta cadastro, login demonstrativo, cardápio, carrinho e opções de pagamento simulado.
+Você foi além da criação de uma tabela isolada e escreveu operações para usuários, empresas, categorias, pratos, pedidos e pagamentos.
+
+Entretanto, a etapa ainda não está concluída como uma aplicação integrada.
 
 Pontos positivos identificados:
 
-- Criou formulários para cadastro e entrada de usuários.
-- Organizou produtos em categorias.
-- Desenvolveu recursos para aumentar e diminuir quantidades.
-- Implementou atualização dos valores do carrinho.
-- Criou funções para calcular subtotal e taxa de entrega.
-- Implementou diferentes formas de pagamento demonstrativas.
-- Incluiu validações de campos obrigatórios.
-- Utilizou JavaScript para controlar as ações e atualizar os elementos da página.
-- Aplicou funções reutilizáveis para cálculos e atualização dos resultados.
-- Utilizou `localStorage` para armazenar determinadas informações.
-- Criou uma interface com diferentes telas e componentes interativos.
+- O script apresenta `INSERT`, `SELECT`, `UPDATE` e `DELETE` para diferentes entidades.
+- Existem consultas com `JOIN`, relacionando pratos, empresas e categorias.
+- O pedido foi dividido em registros de pedido, itens e pagamento.
+- A utilização de `RETURNING` é coerente com PostgreSQL e permite recuperar identificadores recém-criados.
+- O modelo proposto representa diferentes etapas de funcionamento de um delivery.
 
 ## Comparação com a devolutiva anterior
 
-### 1. Interface interativa — ATENDIDO
+### 1. Planejamento relacional — ATENDIDO NO SCRIPT
 
-A avaliação anterior reconheceu as funcionalidades existentes no Python.
+O arquivo CRUD contém operações concretas para o sistema.
 
-Agora essas operações foram representadas em uma interface web que permite interação por meio de botões e formulários.
+### 2. Integração com Python — PENDENTE
 
-### 2. Organização das funções — PARCIALMENTE ATENDIDO
+Não foram identificadas chamadas ao PostgreSQL em `codigo/app.py`.
 
-O JavaScript possui funções para cálculos, operações de carrinho e atualização da tela.
+As operações SQL ainda precisam ser utilizadas efetivamente pela aplicação.
 
-Entretanto, grande parte do HTML, CSS e JavaScript permanece concentrada em `interface/index.html`.
+### 3. Inicialização do banco — PENDENTE
 
-**Como melhorar:** distribuir o CSS em `style.css` e o JavaScript em `script.js`.
+O arquivo `estrutura.sql` está vazio.
 
-### 3. Segurança das senhas — PENDENTE
-
-A devolutiva anterior recomendou evitar o armazenamento de senhas em texto simples.
-
-Na interface atual, os dados de login ainda são armazenados e comparados diretamente no navegador.
-
-**Como melhorar:** manter esse recurso identificado como demonstração educacional. Quando houver autenticação real, realizar a verificação no servidor e utilizar mecanismos apropriados de proteção.
-
-### 4. Identificação das simulações de pagamento — PARCIALMENTE ATENDIDO
-
-A interface apresenta diferentes formas de pagamento, mas algumas mensagens podem ser interpretadas como confirmação real.
-
-**Como melhorar:** informar claramente que os pagamentos são simulados e utilizar apenas dados fictícios.
+O CRUD menciona um arquivo denominado `eucomida.sql`, que não foi encontrado na estrutura analisada do repositório.
 
 ## O que precisa ser corrigido
 
-### 5. Não solicitar dados reais de cartão
+### 4. Disponibilizar o esquema antes dos comandos CRUD
 
-A interface possui campos de número, validade e código de segurança do cartão.
+Sem as tabelas e restrições, o script não pode ser reproduzido em um banco vazio.
 
-**Como melhorar:** substituir a coleta de dados de cartão por uma seleção demonstrativa, sem solicitar informações financeiras reais.
+**Como melhorar:** criar as tabelas em ordem de dependência.
 
-### 6. Melhorar a separação dos arquivos
+Comece pelas entidades independentes:
 
-O arquivo HTML possui uma implementação extensa, incluindo estilos e JavaScript.
+- Usuários.
+- Empresas.
+- Categorias.
 
-**Como melhorar:** separar a apresentação, os estilos e as interações em arquivos próprios. Isso facilita a leitura e a manutenção.
+Em seguida, implemente:
 
-### 7. Melhorar a integração com o Python
+- Pratos.
+- Pedidos.
+- Itens dos pedidos.
+- Pagamentos.
 
-As ações da interface utilizam principalmente JavaScript e armazenamento local.
+Defina as chaves primárias e estrangeiras necessárias.
 
-**Como melhorar:** documentar se a interface web é uma simulação independente ou se será conectada posteriormente à lógica do Python.
+### 5. Padronizar os parâmetros SQL
 
-## Oportunidades de melhoria
+O script utiliza referências como `$1` e `:pedido_id`.
 
-### 8. Ampliar os testes
+Essas convenções dependem do cliente ou da biblioteca utilizada para acessar o banco.
 
-**Como melhorar:** verificar os valores do carrinho, os limites das quantidades, a aplicação da taxa de entrega e o comportamento das diferentes opções de pagamento.
+**Como melhorar:** escolher a biblioteca Python responsável pela conexão e utilizar o padrão de parâmetros correspondente.
 
-### 9. Melhorar a documentação
+Não execute o arquivo inteiro esperando que os valores simbólicos sejam substituídos automaticamente.
 
-**Como melhorar:** explicar o funcionamento da interface, a utilização do `localStorage` e os recursos que ainda são demonstrativos.
+### 6. Conectar uma funcionalidade real antes de ampliar o escopo
 
-### 10. Revisar a apresentação dos valores monetários
+Na entrega anterior, o cardápio era controlado principalmente pelo navegador.
 
-**Como melhorar:** conferir arredondamentos, parcelas e valores exibidos no carrinho. A futura integração deverá manter os cálculos centralizados.
+**Como melhorar:** começar pelo CRUD de pratos:
+
+1. Cadastrar um prato.
+2. Listar os pratos disponíveis.
+3. Alterar o preço.
+4. Excluir ou inativar o produto.
+
+Depois de concluir esse fluxo, integrar a finalização dos pedidos.
+
+### 7. Manter os pagamentos como simulações
+
+A existência de uma tabela de pagamentos não exige a coleta de dados reais de cartão.
+
+Registre apenas a forma de pagamento simulada, o valor e a situação da operação.
 
 ## Testes recomendados
 
-1. Cadastrar um usuário fictício.
-2. Testar entradas inválidas no formulário.
-3. Realizar um login demonstrativo.
-4. Adicionar produtos de categorias diferentes.
-5. Aumentar e diminuir quantidades.
-6. Conferir subtotal, taxa e total.
-7. Alternar entre entrega e retirada.
-8. Simular pagamento em dinheiro com troco.
-9. Verificar as mensagens de Pix e cartão simulados.
-10. Atualizar a página e conferir os dados armazenados.
+| Teste | Resultado esperado |
+|---|---|
+| Executar o esquema em PostgreSQL vazio | Todas as tabelas são criadas corretamente |
+| Cadastrar uma empresa e um prato | Os registros ficam disponíveis para consulta |
+| Alterar o preço de um prato | O novo preço aparece na aplicação |
+| Inativar um prato já vendido | O prato desaparece do cardápio sem comprometer o histórico |
+| Reiniciar a aplicação | Os dados cadastrados continuam disponíveis |
 
 ## Prioridades para a próxima versão
 
-1. **Separar HTML, CSS e JavaScript.**
-2. **Não coletar informações reais de cartão.**
-3. **Identificar os pagamentos como simulações.**
-4. **Revisar a proteção dos dados de login.**
-5. **Documentar a relação entre a interface e o Python.**
+- [ ] Preencher `estrutura.sql`.
+- [ ] Corrigir a utilização dos parâmetros SQL.
+- [ ] Conectar o Python ao PostgreSQL.
+- [ ] Demonstrar um CRUD completo pela aplicação.
+- [ ] Documentar a configuração do banco.
 
 ## Mensagem final
 
-Matheus, sua interface demonstra conhecimento de eventos, funções, manipulação de elementos HTML e cálculos relacionados ao delivery.
+Matheus, o desenho do banco mostra que você compreendeu a estrutura necessária para um sistema de delivery.
 
-Você conseguiu transformar diferentes etapas do sistema em recursos interativos.
+Entretanto, é importante distinguir o planejamento de um banco de dados de sua utilização em uma aplicação funcional.
 
-Continue aprimorando a organização do código, a clareza das simulações e a proteção das informações utilizadas.
+Na próxima entrega, prefira demonstrar uma entidade realmente integrada a apresentar muitas consultas que existem apenas no arquivo SQL.
+
+O trabalho desenvolvido até aqui pode ser reaproveitado. Não é necessário recomeçar o projeto.
