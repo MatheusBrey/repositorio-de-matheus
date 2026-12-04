@@ -9,7 +9,7 @@ vesão do JavaScript: ECMAScript 2026
 versão do Psql: PostgreSQL 19.0
 
 
-## Em python
+## Python
 """import os
 import random
 import time
