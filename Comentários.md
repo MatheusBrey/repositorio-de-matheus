@@ -1,123 +1,96 @@
-# Devolutiva formativa — B4 da SA
 
-**Estudante:** Matheus Henrique Brey  
-**Turma:** Rio Negrinho — Manhã  
-**Unidade Curricular:** Programação de Aplicativos  
-**Projeto:** EuComida — Delivery  
-**Atividade:** Implementação de banco de dados e operações CRUD  
-**Referência da revisão:** 02/12/2026  
-**Arquivos analisados:** `banco_de_dados/crud.sql`, `banco_de_dados/estrutura.sql` e `codigo/app.py`
+# Devolutiva – Atividade 04 | Produto Final
 
-## O que você já conseguiu desenvolver
+**Aluno:** Matheus Henrique Brey  
+**Projeto:** EuComida – Delivery  
+**Colega responsável pela avaliação em dupla:** Ariely
 
-Matheus, o arquivo `crud.sql` representa um avanço no planejamento do EuComida.
+## Evolução do projeto
 
-Você foi além da criação de uma tabela isolada e escreveu operações para usuários, empresas, categorias, pratos, pedidos e pagamentos.
+Matheus, comparando a entrega atual com as versões anteriores do EuComida, percebe-se uma evolução importante na organização do código e na implementação das funcionalidades.
 
-Entretanto, a etapa ainda não está concluída como uma aplicação integrada.
+A avaliação realizada pela sua colega trouxe sugestões relevantes, principalmente relacionadas ao armazenamento das informações, à segurança das senhas, ao gerenciamento dos pedidos e à organização do sistema.
 
-Pontos positivos identificados:
+A criação dos módulos usuarios.py, pedidos.py, pagamento.py, cardapio.py e carrinho.py foi uma decisão acertada, pois tornou o código mais organizado e facilitou sua manutenção.
 
-- O script apresenta `INSERT`, `SELECT`, `UPDATE` e `DELETE` para diferentes entidades.
-- Existem consultas com `JOIN`, relacionando pratos, empresas e categorias.
-- O pedido foi dividido em registros de pedido, itens e pagamento.
-- A utilização de `RETURNING` é coerente com PostgreSQL e permite recuperar identificadores recém-criados.
-- O modelo proposto representa diferentes etapas de funcionamento de um delivery.
+## Pontos positivos
 
-## Comparação com a devolutiva anterior
+- Implementação de um banco de dados relacional utilizando SQLite.
+- Utilização de chaves primárias e estrangeiras.
+- Utilização de transações para registrar pedidos e seus respectivos itens.
+- Implementação de hash de senha com PBKDF2 e salt aleatório na versão Python.
+- Validação de e-mail, telefone, endereço e informações de pagamento.
+- Controle das quantidades dos produtos no carrinho.
+- Implementação do cancelamento de pedidos antes da entrega.
+- Utilização de identificadores únicos para os pedidos.
+- Separação das funcionalidades em módulos.
+- Aproveitamento das sugestões apresentadas durante a avaliação em dupla.
 
-### 1. Planejamento relacional — ATENDIDO NO SCRIPT
+## Pontos que precisam ser aprimorados
 
-O arquivo CRUD contém operações concretas para o sistema.
+### Integração do sistema
 
-### 2. Integração com Python — PENDENTE
+O principal problema encontrado nesta entrega está na existência de diferentes versões do aplicativo que não se comunicam entre si.
 
-Não foram identificadas chamadas ao PostgreSQL em `codigo/app.py`.
+O arquivo app.py mantém a implementação anterior, utilizando dicionários para armazenar informações.
 
-As operações SQL ainda precisam ser utilizadas efetivamente pela aplicação.
+A versão executada pelo main.py utiliza corretamente o banco SQLite e os módulos desenvolvidos.
 
-### 3. Inicialização do banco — PENDENTE
+Entretanto, a interface HTML utiliza localStorage para armazenar os dados diretamente no navegador, sem comunicação com o Python.
 
-O arquivo `estrutura.sql` está vazio.
+Na prática, o sistema possui uma interface gráfica e um banco de dados, mas a interface não utiliza esse banco.
 
-O CRUD menciona um arquivo denominado `eucomida.sql`, que não foi encontrado na estrutura analisada do repositório.
+O próximo passo deve ser integrar essas partes, utilizando uma API ou um framework web como Flask.
 
-## O que precisa ser corrigido
+### Testes unitários
 
-### 4. Disponibilizar o esquema antes dos comandos CRUD
+Não foram identificados testes unitários no repositório.
 
-Sem as tabelas e restrições, o script não pode ser reproduzido em um banco vazio.
+Considerando as funcionalidades desenvolvidas, seria possível implementar testes para:
 
-**Como melhorar:** criar as tabelas em ordem de dependência.
+- Validação de e-mails e telefones.
+- Criação e verificação de senhas.
+- Cálculo do subtotal e da taxa de entrega.
+- Limites de quantidade dos produtos.
+- Cadastro de usuários.
+- Registro de pedidos.
+- Cancelamento de pedidos.
+- Persistência das informações no banco.
 
-Comece pelas entidades independentes:
+Esses testes devem ser executados e seus resultados registrados, permitindo demonstrar que as funcionalidades atendem aos requisitos estabelecidos.
 
-- Usuários.
-- Empresas.
-- Categorias.
+### Segurança
 
-Em seguida, implemente:
+A versão Python apresenta uma evolução importante na proteção das senhas.
 
-- Pratos.
-- Pedidos.
-- Itens dos pedidos.
-- Pagamentos.
+Entretanto, a interface HTML continua armazenando senhas em texto puro no localStorage.
 
-Defina as chaves primárias e estrangeiras necessárias.
+Essa inconsistência deve ser corrigida com a integração da interface ao backend, centralizando os procedimentos de autenticação.
 
-### 5. Padronizar os parâmetros SQL
+Os pagamentos também devem permanecer identificados como simulações acadêmicas.
 
-O script utiliza referências como `$1` e `:pedido_id`.
+### Banco de dados e documentação
 
-Essas convenções dependem do cliente ou da biblioteca utilizada para acessar o banco.
+O arquivo crud.sql apresenta comandos destinados ao PostgreSQL, enquanto o sistema utiliza SQLite.
 
-**Como melhorar:** escolher a biblioteca Python responsável pela conexão e utilizar o padrão de parâmetros correspondente.
+Além disso, o arquivo estrutura.sql encontra-se vazio.
 
-Não execute o arquivo inteiro esperando que os valores simbólicos sejam substituídos automaticamente.
+É necessário padronizar os arquivos SQL de acordo com o banco efetivamente utilizado.
 
-### 6. Conectar uma funcionalidade real antes de ampliar o escopo
+O README também precisa ser reorganizado, apresentando instruções claras de execução, tecnologias utilizadas, estrutura dos módulos e procedimentos para realização dos testes, em vez de apenas reproduzir o código-fonte.
 
-Na entrega anterior, o cardápio era controlado principalmente pelo navegador.
+## Avaliação em dupla
 
-**Como melhorar:** começar pelo CRUD de pratos:
+As sugestões apresentadas pela sua colega foram relevantes e contribuíram para a evolução do EuComida.
 
-1. Cadastrar um prato.
-2. Listar os pratos disponíveis.
-3. Alterar o preço.
-4. Excluir ou inativar o produto.
+A implementação dos módulos, a persistência das informações e a melhoria das validações demonstram que houve aproveitamento da revisão realizada.
 
-Depois de concluir esse fluxo, integrar a finalização dos pedidos.
+Entretanto, é necessário garantir que as melhorias sejam aplicadas de maneira consistente em todas as partes do projeto.
 
-### 7. Manter os pagamentos como simulações
+## Considerações finais
 
-A existência de uma tabela de pagamentos não exige a coleta de dados reais de cartão.
+O EuComida possui funcionalidades interessantes e uma estrutura Python que demonstra evolução nas capacidades de programação, organização e integração com banco de dados.
 
-Registre apenas a forma de pagamento simulada, o valor e a situação da operação.
+O principal desafio agora é transformar as diferentes implementações em um único aplicativo integrado e devidamente testado.
 
-## Testes recomendados
-
-| Teste | Resultado esperado |
-|---|---|
-| Executar o esquema em PostgreSQL vazio | Todas as tabelas são criadas corretamente |
-| Cadastrar uma empresa e um prato | Os registros ficam disponíveis para consulta |
-| Alterar o preço de um prato | O novo preço aparece na aplicação |
-| Inativar um prato já vendido | O prato desaparece do cardápio sem comprometer o histórico |
-| Reiniciar a aplicação | Os dados cadastrados continuam disponíveis |
-
-## Prioridades para a próxima versão
-
-- [ ] Preencher `estrutura.sql`.
-- [ ] Corrigir a utilização dos parâmetros SQL.
-- [ ] Conectar o Python ao PostgreSQL.
-- [ ] Demonstrar um CRUD completo pela aplicação.
-- [ ] Documentar a configuração do banco.
-
-## Mensagem final
-
-Matheus, o desenho do banco mostra que você compreendeu a estrutura necessária para um sistema de delivery.
-
-Entretanto, é importante distinguir o planejamento de um banco de dados de sua utilização em uma aplicação funcional.
-
-Na próxima entrega, prefira demonstrar uma entidade realmente integrada a apresentar muitas consultas que existem apenas no arquivo SQL.
-
-O trabalho desenvolvido até aqui pode ser reaproveitado. Não é necessário recomeçar o projeto.
+Nesta etapa final, não basta que cada parte funcione isoladamente. É necessário demonstrar que a interface, as regras de negócio e o banco de dados trabalham em conjunto, garantindo a qualidade e a confiabilidade do produto entregue.
